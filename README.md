@@ -1,108 +1,64 @@
-Aircraft Failure Prediction
-Overview
+✈️ Aircraft Engine Failure Prediction (RUL)
+An end-to-end predictive maintenance system that leverages Deep Learning (LSTM) to calculate the Remaining Useful Life (RUL) of aircraft engines using NASA's turbofan engine dataset.
 
-The Aircraft Failure Prediction project aims to anticipate aircraft component failures using historical flight and maintenance data. By leveraging machine learning techniques, the system helps improve aircraft safety, reduce downtime, and optimize maintenance schedules.
+🌟 Overview
+Predicting the failure of aircraft components is critical for safety and cost-efficiency. This project provides a full-stack solution:
 
-Features
+Deep Learning: An LSTM-based model trained on time-series sensor data.
 
-Predict potential failures in aircraft components before they occur.
+Scalable API: A FastAPI backend that serves predictions in real-time.
 
-Data preprocessing and feature engineering included for accurate predictions.
+Interactive UI: Two frontend options—a professional Streamlit dashboard and a lightweight HTML/JavaScript interface with Chart.js visualizations.
 
-Evaluates model performance with metrics like accuracy, precision, recall, and F1-score.
+🛠️ Tech Stack
+Core: Python 3.9+
 
-Generates visualizations of failure trends and feature importance.
+Machine Learning: PyTorch (LSTM), Scikit-learn, Pandas, NumPy
 
-Technologies Used
+Backend: FastAPI, Uvicorn
 
-Programming Language: Python 3.x
+Frontend: Streamlit OR HTML5/CSS3/JavaScript (Chart.js)
 
-Libraries: pandas, numpy, scikit-learn, matplotlib, seaborn
+Deployment: Joblib for model serialization
 
-Machine Learning Models: Random Forest, Logistic Regression
-
-Data Visualization: matplotlib, seaborn
-
-Dataset
-
-The dataset contains historical aircraft data including maintenance logs, sensor readings, and failure records.
-
-Source: Internal simulated data (or specify dataset source if external)
-
-Format: CSV (aircraft_data.csv)
-
-Columns:
-
-component_id – Unique identifier for each component
-
-flight_hours – Number of hours the aircraft/component has flown
-
-temperature, vibration, pressure – Sensor readings
-
-maintenance_flag – Whether maintenance was performed
-
-failure – Target variable (1 = failure, 0 = no failure)
-
-Installation
-
-Clone the repository:
-
-git clone <your-repo-url>
-
-Navigate into the project directory:
-
+📂 Project Structure
+Plaintext
+├── model/               # Trained models (.pkl) and scalers
+├── data/                # Sample CSVs and NASA datasets
+├── app.py               # FastAPI backend
+├── ui.py                # Streamlit dashboard
+├── index.html           # HTML/JS frontend
+├── script.js            # Frontend logic
+├── style.css            # Custom styling
+├── train_model.py       # Training & Preprocessing script
+└── requirements.txt     # Dependency list
+🚀 Getting Started
+1. Installation
+Bash
+# Clone the repo
+git clone https://github.com/yourusername/aircraft-failure-prediction.git
 cd aircraft-failure-prediction
 
-Install required packages:
-
+# Install requirements
 pip install -r requirements.txt
-Usage
+2. Run the Backend (FastAPI)
+Bash
+uvicorn app:app --reload
+The API handles batch CSV processing at http://127.0.0.1:8000/predict_csv.
 
-Load the dataset:
+3. Launch the UI (Pick One)
+Option A (Streamlit): Run streamlit run ui.py
 
-import pandas as pd
-df = pd.read_csv('data/aircraft_data.csv')
+Option B (Web): Open index.html in your browser.
 
-Preprocess the data:
+🧠 Model Architecture
+The project uses a Long Short-Term Memory (LSTM) network, which is ideal for this data because it "remembers" the degradation patterns over time across 24 different sensor inputs and operational settings.
 
-from preprocessing import preprocess_data
-df_processed = preprocess_data(df)
+📊 Sample Data Format
+To test the model, upload a CSV with the following columns:
+component_id, setting1, setting2, setting3, s1, s2 ... s21 (Total 24 features).
 
-Train the model:
+📈 Performance
+Target: Remaining Useful Life (RUL) in cycles.
 
-from model import train_model
-model = train_model(df_processed)
-
-Make predictions:
-
-predictions = model.predict(df_processed)
-
-Evaluate performance:
-
-from evaluation import evaluate_model
-evaluate_model(model, df_processed)
-Results
-
-Accuracy: 92% (example, update with your results)
-
-Precision: 90%
-
-Recall: 88%
-
-F1-Score: 89%
-
-Visualizations show component failure trends and the most important features contributing to failures.
-
-Contributing
-
-Contributions are welcome! If you want to improve this project or add new features:
-
-Fork the repository
-
-Create a new branch (git checkout -b feature-name)
-
-Commit your changes (git commit -m 'Add new feature')
-
-Push to the branch (git push origin feature-name)
-
-Open a Pull Request
+Metric: Root Mean Squared Error (RMSE) / Mean Absolute Error (MAE).
